@@ -1,0 +1,743 @@
+/* ==========================================================================
+   1. Global 通用設定與重設
+   ========================================================================== */
+* {
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+	position: relative;
+}
+
+html, body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+	-webkit-font-smoothing: antialiased;
+	background-color: #FFFFFF;
+	color: #1A1A1A;
+	margin: 0;
+}
+
+.wrapper {
+	background-color: #F8F9FA !important; 
+}
+
+h1, h2, h3, h4, h5, h6, p {
+	margin: 0;
+	padding: 0;
+}
+
+ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+a {
+	text-decoration: none;
+	outline: none;
+	color: #D9383A;
+	transition: color 0.3s ease;
+}
+
+/* ==========================================================================
+   2. Layout 傳統傳統排版格線系統 (Float Grid)
+   ========================================================================== */
+.container {
+	max-width: 1200px;
+	height: 100%;
+	margin: 0 auto;
+	padding-left: 24px; 
+	padding-right: 24px;
+}
+
+.container::after, .row::after {
+	content: '';
+	display: block;
+	clear: both;
+}
+
+.row {
+	margin-left: -16px;
+	margin-right: -16px;
+}
+
+.col-lg-6, .col-lg-4, .col-lg-3,
+.col-md-6, .col-md-12,
+.col-sm-12 {
+	float: left;
+	padding-left: 16px;
+	padding-right: 16px;
+}
+
+.col-lg-6 { width: 50%; }
+.col-lg-4 { width: 33.3333333%; }
+.col-lg-3 { width: 25%; }
+
+@media (max-width: 768px) {
+	.col-md-6 { width: 50%; }
+	.col-md-12 { width: 100%; }
+}
+
+@media (max-width: 576px) {
+	.col-sm-12 { width: 100%; }
+}
+
+/* ==========================================================================
+   3. Components 元件 (Buttons & Images)
+   ========================================================================== */
+.btn {
+	display: inline-block;
+	font-size: 15px;
+	font-weight: 500;
+	line-height: 24px;
+	padding: 10px 24px; 
+	letter-spacing: 1px;
+	text-align: center;
+	cursor: pointer;
+	border-radius: 6px;
+}
+
+.btn-lg {
+	padding: 12px 36px;
+}
+
+.btn-group-center { text-align: center; }
+.btn-group-center .btn { margin-left: 12px; margin-right: 12px; }
+.btn-group-right { text-align: right; }
+.btn-group-right .btn { margin-left: 24px; }
+
+@media (max-width: 576px) {
+	.btn-group-center {
+		display: flex;
+		flex-direction: column;
+		width: 240px;
+		margin: 0 auto;
+	}
+	.btn-group-center .btn { margin-bottom: 16px; }
+	.btn-group-center .btn:last-child { margin-bottom: 0; }
+}
+
+/* 圖片容器等比例縮放技術 (4:3) */
+.image-container {
+	width: 100%;
+	overflow: hidden; 
+	border-radius: 8px; 
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); 
+	transition: all 0.4s ease;
+}
+
+.image-container::before {
+	content: '';
+	display: block;
+	width: 100%;
+	padding-top: 75%; /* 4:3 完美比例 */
+}
+
+.image-container .image {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-position: bottom;
+	background-size: cover;
+	background-repeat: no-repeat;
+	border: none; 
+	transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+}
+
+.image-container:hover {
+	box-shadow: 0 12px 40px rgba(217, 56, 58, 0.15); 
+}
+
+.image-container:hover .image {
+	transform: scale(1.05); 
+	filter: contrast(1.02); 
+}
+
+/* 按鈕三色系樣式 */
+.btn-primary {
+	background-color: #1A1A1A;
+	color: #FFFFFF;
+	border: 1px solid #1A1A1A;
+	transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn-primary:hover {
+	background-color: #D9383A; 
+	border: 1px solid #D9383A;
+	color: #FFFFFF;
+	transform: translateY(-2px);
+}
+
+.btn-primary:active { transform: translateY(1px); }
+
+.btn-secondary {
+	background-color: transparent;
+	border: 1px solid #E0E0E0;
+	color: #4A4A4A;
+	transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn-secondary:hover {
+	background-color: #F1F3F5;
+	color: #1A1A1A;
+	border: 1px solid #1A1A1A;
+	transform: translateY(-2px);
+}
+
+.btn-secondary:active { transform: translateY(1px); }
+
+.btn-thirdary {
+	background-color: #D9383A; 
+	border: 1px solid #D9383A;
+	color: #FFFFFF;
+	transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn-thirdary:hover {
+	background-color: #B82527; 
+	border: 1px solid #B82527;
+	color: #FFFFFF;
+	transform: translateY(-2px);
+}
+
+.btn-thirdary:active { transform: translateY(1px); }
+
+/* ==========================================================================
+   4. Header & Navigation 導覽列與經典漢堡選單
+   ========================================================================== */
+.navbar {
+	height: 80px; 
+	background-color: #111111;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 500;
+	border-bottom: 1px solid rgba(255,255,255,0.08); 
+	transition: all 0.4s ease;
+}
+
+.navbar.active {
+	height: 64px;
+	background-color: rgba(17, 17, 17, 0.95);
+	backdrop-filter: blur(10px); 
+	border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.brand {
+	display: inline-block;
+	height: 80px;
+	white-space: nowrap;
+}
+
+.navbar.active .brand { height: 64px; }
+
+.navbar h1 {
+	display: inline-block;
+	line-height: 80px;
+	font-size: 20px;
+	font-weight: 600;
+	letter-spacing: 2px;
+	color: #FFFFFF;
+	vertical-align: top;
+	transition: all 0.4s ease;
+}
+
+.navbar.active h1 { line-height: 64px; }
+.navbar .nav { float: right; }
+.navbar .nav-item { float: left; }
+
+.navbar .nav-link {
+	display: block;
+	color: #A0A0A0; 
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 24px;
+	padding: 28px 16px;
+	letter-spacing: 1px;
+	transition: all 0.3s ease;
+}
+
+.navbar.active .nav-link { padding: 20px 16px; }
+.navbar .nav .nav-link:hover { color: #D9383A; }
+
+/* 導覽列啟動標籤與質感紅底線效果 */
+.navbar .nav .nav-item.active .nav-link {
+	color: #FFFFFF;
+	font-weight: 600;
+}
+
+.navbar .nav .nav-item.active .nav-link::after {
+	content: '';
+	position: absolute;
+	bottom: 16px;
+	left: 16px;
+	right: 16px;
+	height: 2px;
+	background-color: #D9383A; 
+}
+
+.navbar.active .nav .nav-item.active .nav-link::after { bottom: 10px; }
+
+/* 行動裝置選單收合 */
+@media (max-width: 768px) {
+	.navbar .nav {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: #111111;
+		z-index: 500;
+		display: flex;
+		justify-content: center;
+		flex-direction: column;
+		opacity: 0;
+		visibility: hidden;
+		transition: all 0.3s;
+	}
+	.navbar .nav.active {
+		opacity: 1;
+		visibility: visible;
+	}
+	.navbar .nav .nav-item { float: none; }
+	.navbar .nav .nav-item .nav-link {
+		width: 100%;
+		padding: 16px 16px !important;
+		font-size: 18px;
+		text-align: center;
+		color: #FFFFFF;
+	}
+	.navbar .nav .nav-item.active .nav-link::after { display: none; }
+}
+
+.menu-toggle {
+	display: none;
+	position: absolute;
+	right: 16px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 30px;
+	height: 24px;
+	cursor: pointer;
+	z-index: 600;
+}
+
+@media (max-width: 768px) {
+	.menu-toggle { display: block; }
+}
+
+.menu-toggle span {
+	position: absolute;
+	width: 100%;
+	height: 2px;
+	background-color: #FFFFFF;
+	transition: all 0.3s ease;
+}
+
+.menu-toggle span:nth-child(1) { top: 0; }
+.menu-toggle span:nth-child(2) { top: 10px; }
+.menu-toggle span:nth-child(3) { top: 20px; }
+
+.menu-toggle.active span:nth-child(1) { transform: translateY(10px) rotate(45deg); background-color: #D9383A; }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: translateY(-10px) rotate(-45deg); background-color: #D9383A; }
+
+/* ==========================================================================
+   5. Hero & Sections 區塊核心排版
+   ========================================================================== */
+.hero {
+	padding-top: 140px;
+	padding-bottom: 140px;
+}
+
+@media (max-width: 768px) {
+	.hero { padding-top: 80px; padding-bottom: 80px; }
+}
+
+.hero.hero-bg-white { background-color: #FFFFFF; }
+.hero.hero-bg-grey { background-color: #F8F9FA; }
+
+/* 滿版大圖 Banner */
+.jumbotron {
+	position: relative;
+	border: none;
+	padding-top: 240px;
+	padding-bottom: 160px;
+	background-position: top;
+	background-size: cover;
+	background-attachment: fixed;
+	background-color: #111111;
+	overflow: hidden;
+}
+
+.jumbotron .logo-image {
+	width: 180px;
+	height: 180px;
+	margin: 0 auto 40px auto;
+	border: 2px solid #D9383A; 
+	border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+	.jumbotron { padding-top: 160px; padding-bottom: 100px; }
+	.jumbotron .logo-image { width: 120px; height: 120px; }
+}
+
+.mask-dark {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	left: 0;
+	top: 0;
+	background-color: rgba(17, 17, 17, 0.75);
+}
+
+/* 關於我文字區塊 */
+.about-preview .title {
+	font-size: 36px;
+	font-weight: 700;
+	letter-spacing: 1.5px;
+	line-height: 1.4;
+	color: #1A1A1A;
+	margin-bottom: 24px;
+	margin-top: 20px;
+}
+
+@media (max-width: 992px) {
+	.about-preview .title { margin-top: 0; font-size: 28px; }
+}
+
+@media (max-width: 768px) {
+	.about-preview { margin-bottom: 40px; }
+}
+
+.about-preview .para {
+	font-size: 15px;
+	line-height: 1.8;
+	color: #555555;
+	margin-bottom: 32px;
+}
+
+/* 區塊中置大標題 */
+.section-intro {
+	text-align: center;
+	margin-bottom: 60px;
+}
+
+.section-intro .title {
+	font-size: 32px;
+	font-weight: 700;
+	letter-spacing: 2px;
+	color: #1A1A1A;
+	margin-bottom: 16px;
+}
+
+.section-intro .title::after {
+	content: '';
+	display: block;
+	width: 40px;
+	height: 3px;
+	background-color: #D9383A; 
+	margin: 12px auto 0 auto;
+}
+
+.section-intro .para {
+	font-size: 15px;
+	line-height: 1.6;
+	color: #666666;
+}
+
+@media (max-width: 768px) {
+	.section-intro .title { font-size: 26px; }
+}
+
+/* 專業特質卡片區塊 */
+.service-item {
+	background: #FFFFFF;
+	padding: 24px;
+	border-radius: 8px;
+	box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+	transition: all 0.3s ease;
+	margin-bottom: 30px;
+}
+
+.service-item:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.service-item .preview { padding-top: 20px; }
+
+.service-item .title {
+	font-size: 20px;
+	font-weight: 600;
+	color: #1A1A1A;
+	margin-bottom: 8px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.service-item .subtitle {
+	font-size: 13px;
+	font-weight: 500;
+	color: #D9383A; 
+	margin-bottom: 16px;
+	letter-spacing: 0.5px;
+}
+
+.service-item .para {
+	color: #666666;
+	font-size: 14.5px;
+	line-height: 1.6;
+	margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+	.service-item { margin-bottom: 40px; }
+	.service-group [class^="col-"]:last-child .service-item { margin-bottom: 0; }
+}
+
+/* 實務經歷深色大背景 */
+.reservation {
+	background-color: #1A1A1A;
+	background-position: center;
+	background-size: cover;
+	background-attachment: fixed;
+}
+
+.reservation .section-intro .title { color: #FFFFFF; }
+.reservation .section-intro .para { color: #CCCCCC; }
+
+/* 榮譽事蹟作品清單 */
+.menu-list { margin-bottom: 64px; }
+.menu-list:last-child { margin-bottom: 0; }
+
+.menu-list .title-bar {
+	margin-bottom: 32px;
+	border-bottom: 1px solid #E0E0E0;
+	padding-bottom: 12px;
+}
+
+.menu-list .title-bar::after {
+	content: '';
+	display: block;
+	clear: both;
+}
+
+.menu-list .title-bar .title {
+	font-size: 22px;
+	font-weight: 600;
+	color: #1A1A1A;
+	float: left;
+	padding-left: 16px;
+}
+
+.menu-list .title-bar .title::before {
+	content: '';
+	display: inline-block;
+	width: 4px;
+	height: 20px;
+	background-color: #D9383A; 
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translate(0,-50%);
+}
+
+.menu-list .list-item {
+	display: block;
+	background: #FFFFFF;
+	padding: 16px;
+	border-radius: 8px;
+	transition: all 0.3s ease;
+	border: 1px solid #EEEEEE;
+}
+
+.menu-list .list-item:hover { transform: translateY(-4px); }
+.menu-list .list-item .image-container { margin-bottom: 16px; }
+.menu-list .list-item .image-container::before { padding-top: 100%; } /* 1:1 正方形 */
+
+.menu-list .list-item .title {
+	font-size: 16px;
+	font-weight: 600;
+	color: #1A1A1A;
+	line-height: 24px;
+	margin-bottom: 6px;
+	transition: color 0.3s ease;
+}
+
+.menu-list .list-item:hover .title { color: #D9383A; }
+
+.menu-list .list-item .subtitle {
+	font-size: 13px;
+	line-height: 1.5;
+	color: #666666;
+	font-weight: normal;
+}
+
+/* 輪播點微調 */
+.owl-theme .owl-dots {
+	display: flex;
+	justify-content: center;
+	margin-top: 32px;
+}
+
+.owl-theme button.owl-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: #DEE2E6;
+	margin: 0 5px;
+	transition: all 0.3s ease;
+	border: none;
+}
+
+.owl-theme button.owl-dot.active {
+	background-color: #D9383A; 
+	width: 20px;
+	border-radius: 4px;
+}
+
+/* ==========================================================================
+   6. Contact & Footer 聯絡資訊與黑底提問表單箱
+   ========================================================================== */
+.contact-info { padding-top: 20px; }
+.contact-info .info-item { margin-bottom: 32px; }
+
+.contact-info .info-item .title {
+	color: #4A4A4A;
+	font-size: 15px;
+	font-weight: 600;
+	margin-bottom: 12px;
+}
+
+.contact-info .info-item .title span {
+	display: inline-block;
+	border-bottom: 2px solid #D9383A; 
+	line-height: 28px;
+	letter-spacing: 1px;
+}
+
+.contact-info .info-item .info {
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 32px;
+	color: #1A1A1A;
+}
+
+.contact-info a.info:hover {
+	color: #D9383A;
+	text-decoration: underline;
+}
+
+.map-container {
+	width: 100%;
+	padding-top: 75%;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+}
+
+.map-container iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	border: none;
+}
+
+/* 頁尾與表單外觀 */
+.footer {
+	background-color: #111111;
+	padding-top: 80px;
+}
+
+.footer .section-intro .title { color: #FFFFFF; }
+.footer .section-intro .para { color: #AAAAAA; }
+
+.form {
+	max-width: 460px;
+	margin: 0 auto;
+	background: rgba(255, 255, 255, 0.04);
+	padding: 32px;
+	border-radius: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.form__item {
+	display: block; 
+	margin-bottom: 20px;
+}
+
+.form__item::after {
+	content: '';
+	display: block;
+	clear: both;
+}
+
+.form__label {
+	display: block;
+	color: #E0E0E0;
+	font-size: 14px;
+	font-weight: 500;
+	margin-bottom: 8px;
+}
+
+.form__input {
+	display: block;
+	width: 100%;
+	border: 1px solid rgba(255,255,255,0.2);
+	line-height: 36px;
+	background-color: rgba(0,0,0,0.2);
+	color: #FFFFFF;
+	border-radius: 6px;
+	padding: 4px 12px;
+	font-size: 14px;
+	transition: all 0.3s;
+	outline: none;
+}
+
+.form__input:focus {
+	border: 1px solid #D9383A; 
+	background-color: rgba(0,0,0,0.4);
+}
+
+textarea.form__input {
+	line-height: 1.6;
+	padding: 10px 12px;
+	resize: vertical;
+}
+
+.form__submit {
+	width: 100%;
+	margin-top: 8px;
+}
+
+.copyright {
+	background-color: #0A0A0A;
+	color: #777777;
+	text-align: center;
+	line-height: 24px;
+	padding: 24px 0;
+	font-size: 13px;
+	letter-spacing: 0.5px;
+	border-top: 1px solid rgba(255,255,255,0.03);
+	margin-top: 80px;
+}
+
+/* ==========================================================================
+   7. Rellax 視差飄浮元素控制
+   ========================================================================== */
+.rellax {
+	position: absolute;
+	opacity: 0.4; 
+	z-index: 1;
+}
+
+@media (max-width: 1024px) {
+	.rellax { display: none; }
+}
